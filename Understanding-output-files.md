@@ -76,9 +76,8 @@ For each cluster analyzed, a `ClusterCharacterization/` subdirectory is created.
 
 1. **Core/:** Subdirectory created only if core genes are identified:
   - **Orthogroups/:** Subdirectory with the multi-fasta files for orthogroups representing core genes.
-  - **Core_gene-General.csv:** Matrix of gene counts for general core orthogroups per element.
-  - **Core_gene-General.txt:** List of general core orthogroup IDs.
-  - **Core_genes-SubClusterN.csv/txt** Specific core genes for identified subclusters. If the graph approach found no subclusters but the hierarchical tree did, these files are named Core_genes-specificN.csv/txt.
+  - **Core_gene.csv:** Matrix of gene counts for core orthogroups per element.
+  - **Core_gene.txt:** List of core orthogroup IDs.
 2. **Figures/:** All figures are provided in .svg vector format for easy editing.
   - **CaptainVsCargo_tanglegram.svg:** A tanglegram comparing the captain phylogeny and the cargo hierarchical tree. Clades used for discordant element identification are color-coded.
   - **CargoHeatmap.svg:** A heatmap showing gene counts per orthogroup (columns) for each element (rows).
@@ -87,22 +86,27 @@ For each cluster analyzed, a `ClusterCharacterization/` subdirectory is created.
   - **IndividualNestingEvent-Element1inElement2.svg** Visualization of potential nesting events between specific elements.
   - **MovementSynteny_SubclusterN.svg:** Synteny between subcluster elements and external elements to visualize putative cargo movement.
   - **MovementSynteny_SubclusterN-NvsN.svg:** Synteny between subcluster elements and external elements to visualize putative cargo movement. **Note:** Created in case multiple movement events might be responsible for the observe pattern.
-3. **Movement_genes/:** Subdirectory created if genes involved in putative movement events are identified:
-  - **Orthogroups/:** Subdirectory with Multi-fasta files for movement-associated orthogroups.
-  - **Matrix.txt:** Matrix of movement-associated orthogroups vs. elements.
-  - **OrthogroupsID.txt:** List of movement-associated orthogroup IDs.
-  - **SubClusterN-NvsN_moveOrthologsMatrix.csv:** Matrix of movement-associated orthogroups vs. elements. **Note:** Created in case multiple movement events might be responsible for the observe pattern. The number match the numbers in the figures 'MovementSynteny_SubclusterN-NvsN.svg' to allow comparison.
-4. **General results:**
+3. **Shared_accessory/:** Subdirectory created if genes defines as share accessory are identified:
+  - **Orthogroups/:** Subdirectory with Multi-fasta files for share accessory orthogroups.
+  - **Shared-Accessory.csv:** Matrix of gene counts for share accessory orthogroups per element.
+  - **Shared-Accessory.txt:** List of share accessory orthogroup IDs.
+4. **Subcluster_accessory/:** Subdirectory created if genes defines as subclustery accessory are identified:
+  - **SubClusterN/:** One subdirectory per subcluster is defined here: 
+    - **Orthogroups/:** Subdirectory with Multi-fasta files for subcluster accessory orthogroups.
+    - **Matrix.txt:** Matrix of gene counts for subcluster accessory orthogroups per element.
+    - **OrthogroupsID.txt:** List of subcluster accessory orthogroup IDs.
+5. **General results:**
   - **CargoHierarchicalTree.nwk:** Newick file containing the cargo hierarchical tree.
   - **Discordant_elements.txt:** List of elements showing history discordance between captain phylogeny and cargo content.
 
 ### Control files
 
-These files are generated in the main `Clusters/` subdirectory to act as flags for the `OrthogroupsAnnotation` command. They help the wrapper determine which clusters to include in the functional analysis based on your chosen mode.
+These files are generated in the main `Clusters/` subdirectory to act as flags for the `OrthogroupsAnnotation` command. They help the wrapper determine which clusters to include in the functional annotation based on your chosen mode.
 
 - **ClusterCore.txt:** Subset of clusters where core genes were identified.
-- **ClusterMOvement.txt:** Subset of clusters where putative movement genes were identified.
 - **ClusterOrthogroups.txt:** Subset of clusters that completed the OrthoFinder run successfully.
+- **ClusterSharedAcc.txt:** Subset of clusters where share accessory genes were identified.
+- **ClusterSubAcc.txt:** Subset of clusters where subcluster accessory genes were identified.
 
 ## OrthogroupsOverrepresentation
 
