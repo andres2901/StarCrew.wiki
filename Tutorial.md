@@ -293,6 +293,7 @@ Before starting, copy the data into a new directory to keep the original files i
 ```
 cp -r StarCrew/test_data/Starfish_data test2/
 cd test2/
+tar -xzvf GFF3.tar.gz #Uncompress GFF3 directory
 # Create a mapping file of genome names to GFF paths
 realpath GFF3/* | perl -pe 's/^(.+?([^\/]+?).gff3)$/\2\t\1/' > ome2gff.txt
 ```
