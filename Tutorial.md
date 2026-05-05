@@ -4,18 +4,18 @@ As described in the tool documentation, there are two types of input data that c
 
 ## Table of content
 
-1. [Cargo gene dynamic analysis](#1.-Cargo-gene-dynamic-analysis)
-    1. [Create Project Directory](#Create-Project-Directory)
-    2. [Identify captain gene/pseudogenes](#Identify-captain-gene/pseudogenes)
-    3. [Clustering](#Clustering)
-    4. [Captain phylogenetic tree per cluster](#Captain-phylogenetic-tree-per-cluster)
-    5. [Characterization of Clusters](#Characterization-of-Clusters)
-    6. [(Optional) Orthogroups Annotation](#(Optional)-Orthogroups-Annotation)
-2. [Enrichment analysis](#2.-Enrichment-analysis)
-    1. [Create Project Directory](#Create-Project-Directory)
-    2. [Identify captain gene/pseudogenes](#Identify-captain-gene/pseudogenes)
-    3. [Identify Enriched orthogroups in *Tardis* h1](#Identify-Enriched-orthogroups-in-*Tardis*-h1)
-    4. [(Optional) Orthogroups Annotation](#(Optional)-Orthogroups-Annotation)
+1. [Cargo gene dynamic analysis](#1-Cargo-gene-dynamic-analysis)
+    1. [Create Project Directory](#11-Create-Project-Directory)
+    2. [Identify captain gene/pseudogenes](#12-Identify-captain-genepseudogenes)
+    3. [Clustering](#13-Clustering)
+    4. [Captain phylogenetic tree per cluster](#14-Captain-phylogenetic-tree-per-cluster)
+    5. [Characterization of Clusters](#15-Characterization-of-Clusters)
+    6. [(Optional) Orthogroups Annotation](#16-Optional-Orthogroups-Annotation)
+2. [Enrichment analysis](#2-Enrichment-analysis)
+    1. [Create Project Directory](#21-Create-Project-Directory)
+    2. [Identify captain gene/pseudogenes](#22-Identify-captain-genepseudogenes)
+    3. [Identify Enriched orthogroups in *Tardis* h1](#23-Identify-Enriched-orthogroups-in-Tardis-h1)
+    4. [(Optional) Orthogroups Annotation](#24-Optional-Orthogroups-Annotation)
 
 ## 1. Cargo gene dynamic analysis
 
@@ -27,7 +27,7 @@ We will modify some arguments that were kept as default during the benchmark to 
 conda activate StarCrew
 ```
 
-### Create Project Directory
+### 1.1. Create Project Directory
 
 First, let's copy the test data into a new directory to keep the original files intact:
 
@@ -70,7 +70,7 @@ Running Initialize command with the following parameters:
   [YYYY-MM-DD HH:MM:SS] -> Process complete.
 ```
 
-### Identify captain gene/pseudogenes
+### 1.2. Identify captain gene/pseudogenes
 
 While it is not strictly required to identify "captain" genes before running the 'SyntenyClustering' command, it is highly recommended. Doing so provides two major benefits: 
 
@@ -112,7 +112,7 @@ Progress YYYY-MM-DD HH:MM:SS : [########################################] 100%
 [YYYY-MM-DD HH:MM:SS] Finished.
 ```
 
-### Clustering
+### 1.3. Clustering
 
 Now that we have removed elements without suitable captains, we can proceed with clustering based on collinear regions. For this step, we will use the following command, which matches one of the parameter configuration used during the tool's benchmark:
 
@@ -153,7 +153,7 @@ Running SyntenyClustering command with the following parameters:
 
 Three clusters should have been identified.
 
-### Captain phylogenetic tree per cluster
+### 1.4. Captain phylogenetic tree per cluster
 
 Now that the clusters are defined, we must generate the captain phylogenetic trees required for the 'ClusterCharacterization' command. For this step, we will use the 'CaptainIdentification' command in a different mode:
 
@@ -194,7 +194,7 @@ Running CaptainIdentification command with the following parameters:
 [YYYY-MM-DD HH:MM:SS] All clusters have been analyzed.
 ```
 
-### Characterization of Clusters
+### 1.5. Characterization of Clusters
 
 The next step is to characterize the clusters as specified in the tool documentation. Note that this command will only process clusters that possess a valid captain phylogenetic tree; therefore, it is crucial to verify the logs from the previous step before proceeding.
 In this example, to visualize the movement of small genes within the arsenic resistance gene cluster, we will reduce the thresholds for nucleotide synteny visualization. Use the following command:
@@ -250,7 +250,7 @@ Running ClusterCharacterization command with the following parameters:
 [YYYY-MM-DD HH:MM:SS] All clusters have been analyzed.
 ```
 
-### (Optional) Orthogroups Annotation
+### 1.6. (Optional) Orthogroups Annotation
 
 If you configured the wrapper to include annotation databases, you can proceed with this step. In this example, we expect to see the annotation of genes previously reported as part of an arsenic resistance gene cluster in **Cluster0001**, as well as four genes previously reported as part of the ssf gene cluster in **Cluster0002**. To perform the annotation, use the following command:
 
@@ -286,7 +286,7 @@ Running OrthogroupsAnnotation command with the following parameters:
 
 For this analysis, we created a subset of elements found in 13 reference-quality *A. fumigatus* assemblies, derived from the high-confidence set identified by [Gluck-Thaler et al. 2024](https://journals.asm.org/doi/10.1128/mbio.01092-25). This subset was specifically created to simulate an enrichment result identified during the wrapper's case study.
 
-### Create Project Directory
+### 2.1. Create Project Directory
 
 Before starting, copy the data into a new directory to keep the original files intact:
 
@@ -303,6 +303,9 @@ In this step, we will use the 'Starfish' mode of the 'Initialize' command. We wi
 ```
 StarCrew Initialize -f Aspfum.elements.fna -g ome2gff.txt -mg 5 -m Starfish -b Aspfum.elements.feat -c Aspfum_tyr.filt_intersect.fas -M Metadata.csv
 ```
+
+> [!NOTE]
+> If you check the FASTA file containing the element nucleotide sequences, you will notice that the headers do not include the `|+` or `|-` characters. As mentioned in the documentation, these characters must be removed to ensure a successful run.
 
 If the run is successful, a log similar to the one below should appear in your terminal (abbreviated for clarity):
 
@@ -333,7 +336,7 @@ Running Initialize command with the following parameters:
   [YYYY-MM-DD HH:MM:SS] -> Process complete.
 ```
 
-### Identify captain gene/pseudogenes
+### 2.2. Identify captain gene/pseudogenes
 
 While it is not strictly required to identify "captains" before running the 'OrthogroupsOverrepresentation' command, it is highly recommended. Doing so makes the downstream analysis significantly more robust by ensuring that only elements with a high-confidence captain are maintained in the dataset. For this step, we will use the following command:
 
@@ -368,7 +371,7 @@ Progress YYYY-MM-DD HH:MM:SS : [########################################] 100%
 [YYYY-MM-DD HH:MM:SS] Finished.
 ```
 
-### Identify Enriched orthogroups in *Tardis* h1
+### 2.3. Identify Enriched orthogroups in *Tardis* h1
 
 For the enrichment tutorial, I selected the *Tardis* h1 haplotype because it has the highest number of representatives in this subset. This selection will allow us to obtain results similar to those produced during the wrapper case study tests. To run the enrichment analysis, use the following command:
 
@@ -406,7 +409,7 @@ Running OrthogroupsOverrepresentation command with the following parameters:
 > [!NOTE]
 > Because this is a small dataset, not all orthogroups identified as overrepresented in the original paper will be recovered in this tutorial. In this specific case, 18 orthogroups are expected to be identified as overrepresented.
 
-### (Optional) Orthogroups Annotation
+### 2.4. (Optional) Orthogroups Annotation
 
 If you configured the wrapper to include annotation databases, you can proceed with this step. As noted in the original paper, the functional annotation of these genes is a challenging task. In this case, we expect to obtain domain information from InterProScan and HHblits for four orthogroups, and structural information from Foldseek for five orthogroups. To run the orthogroup annotation, use the following command:
 
