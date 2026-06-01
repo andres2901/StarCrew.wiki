@@ -336,9 +336,9 @@ Running Initialize command with the following parameters:
   [YYYY-MM-DD HH:MM:SS] -> Process complete.
 ```
 
-### 2.2. Identify captain gene/pseudogenes
+### 2.2. Identify captain gene
 
-While it is not strictly required to identify "captains" before running the 'OrthogroupsOverrepresentation' command, it is highly recommended. Doing so makes the downstream analysis significantly more robust by ensuring that only elements with a high-confidence captain are maintained in the dataset. For this step, we will use the following command:
+In this step, we will identify the captain genes so that their corresponding proteins can be filtered out during the statistical analysis. Use the following command:
 
 ```
 StarCrew CaptainIdentification -w WorkingDirectory/ -m FullAll -t 4
