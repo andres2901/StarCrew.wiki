@@ -348,7 +348,7 @@ StarCrew CaptainIdentification -w WorkingDirectory/ -m FullAll -t 4
 > The default name for the project directory created by 'Initialize' is `WorkingDirectory/`. If you chose a different name during initialization, please modify the respective arguments in the following commands to match your directory name.
 
 > [!WARNING]
-> Preliminary testing indicates that MACSE may fail when processing large or "noisy" datasets. In this context, noisy refers to datasets with a high diversity of captains originating from different families or navis. If this applies to your dataset, please avoid using the 'FullAll' mode and instead use 'AllID' mode. Note that while MACSE should successfully generate an alignment in this mode, it may take several minutes to complete.
+> Preliminary testing indicates that MACSE may fail when processing large or "noisy" datasets. In this context, noisy refers to datasets with a high diversity of captains originated from different families or navis. If this applies to your dataset, please avoid using the 'FullAll' mode and instead use 'AllID' mode. Note that while MACSE should successfully generate an alignment in this mode, it may take several minutes to complete.
 
 If the run is successful, a log similar to the one below should appear in your terminal (abbreviated for clarity):
 
