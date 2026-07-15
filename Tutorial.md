@@ -13,9 +13,10 @@ As described in the tool documentation, there are two types of input data that c
     6. [(Optional) Orthogroups Annotation](#16-Optional-Orthogroups-Annotation)
 2. [Enrichment analysis](#2-Enrichment-analysis)
     1. [Create Project Directory](#21-Create-Project-Directory)
-    2. [Identify captain gene/pseudogenes](#22-Identify-captain-genepseudogenes)
-    3. [Identify Enriched orthogroups in *Tardis* h1](#23-Identify-Enriched-orthogroups-in-Tardis-h1)
-    4. [(Optional) Orthogroups Annotation](#24-Optional-Orthogroups-Annotation)
+    2. [Gene Homogenization](#22-Gene-Homogenization)
+    3. [Identify captain gene/pseudogenes](#23-Identify-captain-genepseudogenes)
+    4. [Identify Enriched orthogroups in *Tardis* h1](#24-Identify-Enriched-orthogroups-in-Tardis-h1)
+    5. [(Optional) Orthogroups Annotation](#25-Optional-Orthogroups-Annotation)
 
 ## 1. Cargo gene dynamic analysis
 
@@ -329,23 +330,48 @@ Running Initialize command with the following parameters:
 [YYYY-MM-DD HH:MM:SS] Step 2: Skipping GC and RIP filtering.
 ...
 [YYYY-MM-DD HH:MM:SS] Step 4: Processing input files in 'Starfish' mode.
-  [YYYY-MM-DD HH:MM:SS] Processing '57' elements.
+  [YYYY-MM-DD HH:MM:SS] Processing '40' elements.
 ...
-  [YYYY-MM-DD HH:MM:SS] Processing '54' elements with at least '5' genes.
+  [YYYY-MM-DD HH:MM:SS] Processing '40' elements with at least '5' genes.
 ...
   [YYYY-MM-DD HH:MM:SS] -> Process complete.
 ```
+### 2.2. Gene Homogenization
 
-### 2.2. Identify captain gene
+To improve the identification of overrepresented genes, it better to standardized the dataset gene models. Use the following command:
+
+```
+StarCrew GeneHomogenization -w WorkingDirectory/
+```
+
+> [!NOTE]
+> The default name for the project directory created by 'Initialize' is `WorkingDirectory/`. If you chose a different name during initialization, please modify the respective arguments in the following commands to match your directory name.
+
+If the run is successful, a log similar to the one below should appear in your terminal (abbreviated for clarity):
+
+```
+Running GeneHomogenization command with the following parameters:
+  Working directory:               WorkingDirectory/
+  Threads:                         8
+  Overwrite previous run:          false
+
+...
+  [YYYY-MM-DD HH:MM:SS] Running BLASTN for 40 elements...
+...
+  [YYYY-MM-DD HH:MM:SS] Running liftoff for 32 elements...
+...
+  [YYYY-MM-DD HH:MM:SS] Organizing annotation data for '32' elements.
+...
+[YYYY-MM-DD HH:MM:SS] GeneHomogenization finished.
+```
+
+### 2.3. Identify captain gene
 
 In this step, we will identify the captain genes so that their corresponding proteins can be filtered out during the statistical analysis. Use the following command:
 
 ```
 StarCrew CaptainIdentification -w WorkingDirectory/ -m FullAll -t 4
 ```
-
-> [!NOTE]
-> The default name for the project directory created by 'Initialize' is `WorkingDirectory/`. If you chose a different name during initialization, please modify the respective arguments in the following commands to match your directory name.
 
 > [!WARNING]
 > Preliminary testing indicates that MACSE may fail when processing large or "noisy" datasets. In this context, noisy refers to datasets with a high diversity of captains originated from different families or navis. If this applies to your dataset, please avoid using the 'FullAll' mode and instead use 'AllID' mode. Note that while MACSE should successfully generate an alignment in this mode, it may take several minutes to complete.
@@ -371,12 +397,12 @@ Progress YYYY-MM-DD HH:MM:SS : [########################################] 100%
 [YYYY-MM-DD HH:MM:SS] Finished.
 ```
 
-### 2.3. Identify Enriched orthogroups in *Tardis* h1
+### 2.4. Identify Enriched orthogroups in *Tardis*
 
-For the enrichment tutorial, I selected the *Tardis* h1 haplotype because it has the highest number of representatives in this subset. This selection will allow us to obtain results similar to those produced during the wrapper case study tests. To run the enrichment analysis, use the following command:
+For the enrichment tutorial, I selected the *Tardis* navis because it has the highest number of representatives in this subset. This selection will allow us to obtain results similar to those produced during the wrapper case study tests. To run the enrichment analysis, use the following command:
 
 ```
-StarCrew OrthogroupsOverrepresentation -w WorkingDirectory -m Enrichment -n haplotype -v Tardis-h1
+StarCrew OrthogroupsOverrepresentation -w WorkingDirectory -m Enrichment -n navis -v Tardis
 ```
 
 If the run is successful, a log similar to the one below should appear in your terminal (abbreviated for clarity):
@@ -388,8 +414,8 @@ Running OrthogroupsOverrepresentation command with the following parameters:
   DIAMOND score matrix:            BLOSUM62
   Fence coefficient (Outliers):    1.5
   Count mode (Outliers):           Gene
-  Metadata column (Enrichment):    haplotype
-  Target value (Enrichment):       Tardis-h1
+  Metadata column (Enrichment):    navis
+  Target value (Enrichment):       Tardis
   p-value (Enrichment):            0.05
   Multiple testing correction:     bonferroni
   Threads:                         8
@@ -407,9 +433,9 @@ Running OrthogroupsOverrepresentation command with the following parameters:
 ```
 
 > [!NOTE]
-> Because this is a small dataset, not all orthogroups identified as overrepresented in the original paper will be recovered in this tutorial. In this specific case, 18 orthogroups are expected to be identified as overrepresented.
+> Because this is a small dataset, not all orthogroups identified as overrepresented in the original paper will be recovered in this tutorial. In this specific case, 16 orthogroups are expected to be identified as overrepresented.
 
-### 2.4. (Optional) Orthogroups Annotation
+### 2.5. (Optional) Orthogroups Annotation
 
 If you configured the wrapper to include annotation databases, you can proceed with this step. As noted in the original paper, the functional annotation of these genes is a challenging task. In this case, we expect to obtain domain information from InterProScan and HHblits for four orthogroups, and structural information from Foldseek for five orthogroups. To run the orthogroup annotation, use the following command:
 
