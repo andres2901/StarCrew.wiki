@@ -1,6 +1,6 @@
 As described in the tool documentation, there are two types of input data that can be used to create the project directory and two paths that the workflow can take. In this tutorial, we will use both types of data input and run both types of analysis separately. To better understand the primary result files, please refer to the wiki page: [Understanding output files](https://github.com/andres2901/StarCrew/wiki/Understanding-output-files).
 
-<img width="680" height="300" alt="Workflow" src="https://github.com/user-attachments/assets/b7a70280-ef04-47f7-9dd3-c4702c4b3e2e" />
+<img width="795" height="300" alt="Workflow (1)" src="https://github.com/user-attachments/assets/5bfc4e27-e3f4-4725-8213-43473435ae91" />
 
 ## Table of content
 
