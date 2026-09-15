@@ -58,7 +58,7 @@ Clusters/
 
 ### Directory Structure
 
-Multiple subdirectories are created based on the number of identified clusters. Each contains three main subdirectories: Data/, Workspace/, and metadata_files/ (included only if a metadata file was provided during the creation of the project directory).
+Multiple subdirectories are created based on the number of identified clusters. Each contains three main subdirectories: Data/, Workspace/, and metadata_files/ (included only if a metadata file was provided during the creation of the project directory). In the Constellation mode the subdirectory are related to the Subclusters instead of the Clusters as for the others mode.
 
 ### Key Files
 
@@ -79,13 +79,11 @@ For each cluster analyzed, a `ClusterCharacterization/` subdirectory is created.
   - **Core_gene.csv:** Matrix of gene counts for core orthogroups per element.
   - **Core_gene.txt:** List of core orthogroup IDs.
 2. **Figures/:** All figures are provided in .svg vector format for easy editing.
-  - **CaptainVsCargo_tanglegram.svg:** A tanglegram comparing the captain phylogeny and the cargo hierarchical tree. Clades used for discordant element identification are color-coded.
+  - **CaptainVsCargo_tanglegram.svg:** A tanglegram comparing the captain phylogeny and the cargo hierarchical tree. Clades used for discordant element identification are color-coded. Note that this figure will not be generated when the --constellation flag is enabled.
   - **CargoHeatmap.svg:** A heatmap showing gene counts per orthogroup (columns) for each element (rows).
   - **CargoSynteny.svg:** Hierarchical cargo tree paired with nucleotide synteny for the whole cluster. Gene models are colored based on their status as general or specific core genes.
-  - **CargoSynteny_SubClusterN.svg:** Hierarchical cargo tree paired with nucleotide synteny for the subclusters identified in the `SyntenyClustering` command. Gene models are colored based on their status as general or specific core genes.
+  - **CargoSynteny_SubClusterN.svg:** Hierarchical cargo tree paired with nucleotide synteny for the subclusters identified in the `SyntenyClustering` command. If the "--constellation" flag is enabled, this instead refers to the subclusters generated in the ClusterCharacterization command (representing the STAR groups). Gene models are colored based on their status as general or specific core genes.
   - **IndividualNestingEvent-Element1inElement2.svg** Visualization of potential nesting events between specific elements.
-  - **MovementSynteny_SubclusterN.svg:** Synteny between subcluster elements and external elements to visualize putative cargo movement.
-  - **MovementSynteny_SubclusterN-NvsN.svg:** Synteny between subcluster elements and external elements to visualize putative cargo movement. **Note:** Created in case multiple movement events might be responsible for the observe pattern.
 3. **Shared_accessory/:** Subdirectory created if genes defines as share accessory are identified:
   - **Orthogroups/:** Subdirectory with Multi-fasta files for share accessory orthogroups.
   - **Shared-Accessory.csv:** Matrix of gene counts for share accessory orthogroups per element.
@@ -101,7 +99,7 @@ For each cluster analyzed, a `ClusterCharacterization/` subdirectory is created.
 
 ### Control files
 
-These files are generated in the main `Clusters/` subdirectory to act as flags for the `OrthogroupsAnnotation` command. They help the wrapper determine which clusters to include in the functional annotation based on your chosen mode.
+These files are generated in the main `Clusters/` subdirectory to act as flags for the `OrthogroupsAnnotation` command. They help StarCrew determines which clusters to include in the functional annotation based on your chosen mode.
 
 - **ClusterCore.txt:** Subset of clusters where core genes were identified.
 - **ClusterOrthogroups.txt:** Subset of clusters that completed the OrthoFinder run successfully.
