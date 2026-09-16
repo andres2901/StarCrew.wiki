@@ -96,6 +96,7 @@ For each cluster analyzed, a `ClusterCharacterization/` subdirectory is created.
 5. **General results:**
   - **CargoHierarchicalTree.nwk:** Newick file containing the cargo hierarchical tree.
   - **Discordant_elements.txt:** List of elements showing history discordance between captain phylogeny and cargo content.
+  - **STAR-groups.txt:** MCL format file indicating STAR group where each line represents a STAR. Only avaialable when the `--constellation` flag is enabled.
 
 ### Control files
 
